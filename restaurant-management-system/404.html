@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | SAVORIA Bistro & Lounge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function () {
+      var validRoutes = [
+        'home', 'auth', 'menu', 'cart', 'order',
+        'reservation', 'billing', 'customer-dashboard',
+        'admin-dashboard', 'contact'
+      ];
+      var segments = window.location.pathname.split('/').filter(Boolean);
+      var isGhProject = window.location.hostname.endsWith('github.io') && segments.length > 0;
+      var basePath = isGhProject ? '/' + segments[0] + '/' : '/';
+      var lastSegment = segments.length > 0 ? segments[segments.length - 1].toLowerCase() : '';
+
+      if (validRoutes.indexOf(lastSegment) !== -1) {
+        window.location.replace(basePath + '#' + lastSegment);
+      } else {
+        window.__SAVORIA_HOME_URL__ = basePath;
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center">
+    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-orange-600 to-rose-600 text-white flex items-center justify-center font-serif text-3xl font-bold shadow">
+      S
+    </div>
+    <p class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-1">404 &bull; Page Not Found</p>
+    <h1 class="text-2xl font-bold text-slate-900 mb-2">Oops! This table isn't on the floor plan.</h1>
+    <p class="text-sm text-slate-500 mb-6">The page you requested could not be found. Return to SAVORIA Bistro & Lounge to browse our menu or book a table.</p>
+    <a id="homeReturnBtn" href="./" class="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm px-6 py-3 rounded-xl transition shadow">
+      Return to Home Page
+    </a>
+  </div>
+  <script>
+    if (window.__SAVORIA_HOME_URL__) {
+      document.getElementById('homeReturnBtn').setAttribute('href', window.__SAVORIA_HOME_URL__);
+    }
+  </script>
+</body>
+</html>

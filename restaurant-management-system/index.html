@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAVORIA Bistro & Lounge | Modern Restaurant Management System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ea580c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia, serif' font-weight='bold' font-size='38'%3ES%3C/text%3E%3C/svg%3E">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js for Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Restaurant Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- =========================================================================
+       GLOBAL NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar-custom">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-orange-600 to-rose-600 text-white flex items-center justify-center font-serif text-2xl font-bold shadow-md shadow-orange-500/20 group-hover:scale-105 transition">
+            S
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-black tracking-tight text-slate-900 group-hover:text-orange-600 transition">SAVORIA</span>
+            <span class="block text-[10px] uppercase font-bold tracking-widest text-orange-600">Bistro &bull; Lounge</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#menu" class="nav-link">Food Menu</a>
+          <a href="#reservation" class="nav-link">Table Reservation</a>
+          <a href="#order" class="nav-link">Order Online</a>
+          <a href="#contact" class="nav-link">Contact & Hours</a>
+          <a href="#customer-dashboard" id="navCustomerLink" class="nav-link" style="display: none;">My Account</a>
+          <a href="#admin-dashboard" id="navAdminLink" class="nav-link text-rose-600 font-bold" style="display: none;">
+            <i class="fa-solid fa-shield-halved text-xs"></i> Admin Panel
+          </a>
+        </nav>
+
+        <!-- Right Side: Cart, Reservation CTA & User Account Dropdown -->
+        <div class="flex items-center gap-3">
+          
+          <!-- Cart Button with Live Counter Badge -->
+          <a href="#cart" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-orange-50 hover:text-orange-600 text-slate-700 transition" title="View Cart">
+            <i class="fa-solid fa-basket-shopping text-lg"></i>
+            <span class="cart-badge-count absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-orange-600 text-white text-[11px] font-bold flex items-center justify-center shadow" style="display: none;">
+              0
+            </span>
+          </a>
+
+          <!-- Book a Table CTA (Desktop) -->
+          <a href="#reservation" class="hidden sm:inline-flex btn-secondary text-xs py-2 px-3.5 border-orange-200 text-orange-600 hover:bg-orange-50">
+            <i class="fa-regular fa-calendar-check"></i> Book Table
+          </a>
+
+          <!-- User Profile / Auth Button Container -->
+          <div id="navUserSection">
+            <a href="#auth" class="btn-primary text-xs py-2 px-3.5">
+              <i class="fa-solid fa-user"></i> Sign In
+            </a>
+          </div>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobileMenuToggle" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-4 space-y-2 shadow-xl">
+      <a href="#home" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Home</a>
+      <a href="#menu" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Food Menu</a>
+      <a href="#reservation" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Table Reservation</a>
+      <a href="#order" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Order Online</a>
+      <a href="#cart" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Shopping Cart</a>
+      <a href="#customer-dashboard" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Customer Dashboard</a>
+      <a href="#admin-dashboard" class="block px-3 py-2 rounded-lg font-semibold text-rose-600 hover:bg-rose-50">Admin Dashboard</a>
+      <a href="#contact" class="block px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-600">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT ROUTER CONTAINER
+       ========================================================================= -->
+  <main class="flex-grow">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-container">
+      
+      <!-- Hero Banner -->
+      <div class="hero-gradient py-16 sm:py-24 border-b border-slate-200/60 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-sparkles text-amber-500"></i> Culinary Artistry & Gastronomy
+              </div>
+
+              <h1 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none font-serif">
+                Experience Gourmet Dining <br>
+                <span class="bg-gradient-to-r from-orange-600 via-rose-600 to-amber-500 bg-clip-text text-transparent">Crafted with Passion.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                Indulge in artisanal culinary creations prepared with farm-fresh organic ingredients. Reserve a private table or enjoy priority takeaway delivered to your doorstep.
+              </p>
+
+              <!-- Action CTAs -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                <a href="#menu" class="btn-primary py-3.5 px-6 text-sm font-bold shadow-lg shadow-orange-500/30">
+                  <i class="fa-solid fa-utensils"></i> Explore Full Menu
+                </a>
+                <a href="#reservation" class="btn-secondary py-3.5 px-6 text-sm font-bold">
+                  <i class="fa-regular fa-calendar-check text-orange-600"></i> Reserve a Table
+                </a>
+                <a href="#order" class="text-sm font-semibold text-slate-700 hover:text-orange-600 flex items-center gap-1.5 py-2 px-3">
+                  <span>Track Live Order</span>
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+              </div>
+
+              <!-- Trust Metrics -->
+              <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                <div>
+                  <p class="text-2xl font-black text-slate-900 font-serif">4.9 ★</p>
+                  <p class="text-xs text-slate-500">2,400+ Gourmet Reviews</p>
+                </div>
+                <div>
+                  <p class="text-2xl font-black text-slate-900 font-serif">25 min</p>
+                  <p class="text-xs text-slate-500">Average Preparation</p>
+                </div>
+                <div>
+                  <p class="text-2xl font-black text-slate-900 font-serif">100%</p>
+                  <p class="text-xs text-slate-500">Organic & Farm Fresh</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Food Imagery Collage -->
+            <div class="lg:col-span-5 relative">
+              <div class="relative mx-auto max-w-md lg:max-w-none">
+                <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl border-4 border-white rotate-1 hover:rotate-0 transition duration-500">
+                  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80" alt="Prime Wagyu Dish" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Floating Badge 1: Chef Tasting -->
+                <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-xs animate-bounce" style="animation-duration: 4s;">
+                  <div class="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-lg">
+                    <i class="fa-solid fa-award"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Michelin Guide 2024</p>
+                    <p class="text-[11px] text-slate-500">Recognized for Culinary Excellence</p>
+                  </div>
+                </div>
+
+                <!-- Floating Badge 2: Quick Discount -->
+                <div class="absolute -top-4 -right-4 bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold">
+                    20%
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold">Coupon FEAST20</p>
+                    <p class="text-[10px] text-slate-400">Save 20% on Online Orders</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Promotional Banner Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-700">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <div class="w-14 h-14 rounded-2xl bg-orange-600/20 text-orange-400 flex items-center justify-center text-2xl flex-shrink-0">
+              <i class="fa-solid fa-fire-burner"></i>
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-wider text-orange-400 font-bold">Exclusive Weekend Special</span>
+              <h3 class="text-xl font-bold font-serif">Chef's Signature 5-Course Tasting Experience</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Includes artisanal appetizers, prime Wagyu A5 cut, and handcrafted wine pairings.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 flex-shrink-0">
+            <span class="text-sm font-mono bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-amber-400 font-bold">Code: FEAST20</span>
+            <a href="#menu" class="btn-primary py-2.5 px-4 text-xs">Claim Offer</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Categories Quick Selector -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Curated Offerings</span>
+          <h2 class="text-3xl font-black text-slate-900 font-serif mt-1">Explore Our Culinary Categories</h2>
+          <p class="text-slate-500 text-sm mt-2">From tantalizing starters to decadent desserts, savor dishes prepared by world-class culinary masters.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div onclick="Menu.setCategory('Starters'); App.navigate('menu')" class="glass-card p-5 text-center cursor-pointer hover:border-orange-500 hover:-translate-y-1 transition group">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl group-hover:bg-orange-600 group-hover:text-white transition">
+              <i class="fa-solid fa-bowl-food"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Starters</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Arancini & Burrata</p>
+          </div>
+
+          <div onclick="Menu.setCategory('Main Course'); App.navigate('menu')" class="glass-card p-5 text-center cursor-pointer hover:border-orange-500 hover:-translate-y-1 transition group">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl group-hover:bg-rose-600 group-hover:text-white transition">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Main Course</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Wagyu & Sea Bass</p>
+          </div>
+
+          <div onclick="Menu.setCategory('Fast Food'); App.navigate('menu')" class="glass-card p-5 text-center cursor-pointer hover:border-orange-500 hover:-translate-y-1 transition group">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl group-hover:bg-amber-600 group-hover:text-white transition">
+              <i class="fa-solid fa-burger"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Fast Food</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Truffle Burgers</p>
+          </div>
+
+          <div onclick="Menu.setCategory('Desserts'); App.navigate('menu')" class="glass-card p-5 text-center cursor-pointer hover:border-orange-500 hover:-translate-y-1 transition group">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-2xl group-hover:bg-pink-600 group-hover:text-white transition">
+              <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Desserts</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Lava Cake & Tiramisu</p>
+          </div>
+
+          <div onclick="Menu.setCategory('Beverages'); App.navigate('menu')" class="glass-card p-5 text-center cursor-pointer hover:border-orange-500 hover:-translate-y-1 transition group">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl group-hover:bg-cyan-600 group-hover:text-white transition">
+              <i class="fa-solid fa-martini-glass-citrus"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Beverages</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Cocktails & Mocktails</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Dishes Section -->
+      <div class="bg-white py-16 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row items-center justify-between mb-10 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Guest Favorites</span>
+              <h2 class="text-3xl font-black text-slate-900 font-serif mt-1">Signature Culinary Highlights</h2>
+            </div>
+            <a href="#menu" class="btn-secondary text-xs font-bold py-2.5 px-4">
+              <span>View All 15 Dishes</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Dynamic Popular Grid -->
+          <div id="homePopularGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Rendered by App.renderHomeSpecials() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Reservation Teaser Callout -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="glass-card p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-orange-500 via-rose-600 to-slate-900 text-white relative overflow-hidden shadow-2xl">
+          <div class="relative z-10 max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Reserve an Unforgettable Evening</span>
+            <h2 class="text-3xl sm:text-4xl font-black font-serif mt-2 mb-4">Planning a Romantic Date or Corporate Gathering?</h2>
+            <p class="text-sm sm:text-base text-orange-100 leading-relaxed mb-8">
+              Select your favorite table on our interactive restaurant floor plan. Choose from intimate window-side booths, garden terraces, or our exclusive VIP mezzanine lounge.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#reservation" class="bg-white text-slate-900 hover:bg-orange-50 font-bold px-6 py-3.5 rounded-xl text-sm transition shadow-lg flex items-center gap-2">
+                <i class="fa-regular fa-calendar-check text-orange-600"></i> Reserve Your Table Now
+              </a>
+              <a href="#contact" class="bg-white/20 hover:bg-white/30 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition backdrop-blur-md">
+                Inquire for Private Events
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. LOGIN & REGISTRATION VIEW -->
+    <section id="view-auth" class="view-container hidden py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-md mx-auto">
+        
+        <!-- One-Click Quick Demo Switcher -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 text-center">
+          <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">⚡ Quick 1-Click Demo Logins</p>
+          <div class="flex gap-2">
+            <button onclick="Auth.quickDemoLogin('customer')" class="flex-1 py-2 px-3 bg-white text-slate-800 hover:bg-amber-100 border border-amber-300 rounded-lg text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-user text-orange-500 mr-1"></i> Customer Login
+            </button>
+            <button onclick="Auth.quickDemoLogin('admin')" class="flex-1 py-2 px-3 bg-slate-900 text-white hover:bg-slate-800 rounded-lg text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-shield-halved text-rose-400 mr-1"></i> Admin Login
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-2xl shadow-xl">
+          <!-- Switchable Tabs -->
+          <div class="flex border-b border-slate-200 mb-6">
+            <button id="authTabLogin" onclick="document.getElementById('loginFormContainer').classList.remove('hidden'); document.getElementById('registerFormContainer').classList.add('hidden'); this.classList.add('border-b-2', 'border-orange-600', 'text-orange-600'); document.getElementById('authTabRegister').classList.remove('border-b-2', 'border-orange-600', 'text-orange-600');" class="flex-1 pb-3 text-sm font-bold border-b-2 border-orange-600 text-orange-600 transition">
+              Sign In
+            </button>
+            <button id="authTabRegister" onclick="document.getElementById('registerFormContainer').classList.remove('hidden'); document.getElementById('loginFormContainer').classList.add('hidden'); this.classList.add('border-b-2', 'border-orange-600', 'text-orange-600'); document.getElementById('authTabLogin').classList.remove('border-b-2', 'border-orange-600', 'text-orange-600');" class="flex-1 pb-3 text-sm font-bold text-slate-400 hover:text-slate-600 transition">
+              Create Account
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <div id="loginFormContainer" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Email Address</label>
+              <input type="email" id="loginEmail" placeholder="alex@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Password</label>
+                <span class="text-[11px] text-orange-600 hover:underline cursor-pointer">Forgot?</span>
+              </div>
+              <input type="password" id="loginPassword" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+            <button onclick="Auth.login(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value).then(s => { if(s) App.navigate(Auth.isAdmin() ? 'admin-dashboard' : 'menu'); })" class="btn-primary w-full py-3 font-bold text-sm">
+              Sign In to Savoria
+            </button>
+          </div>
+
+          <!-- Register Form -->
+          <div id="registerFormContainer" class="space-y-4 hidden">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Full Name *</label>
+              <input type="text" id="regName" placeholder="Sophia Lorenza" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Email Address *</label>
+              <input type="email" id="regEmail" placeholder="sophia@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Phone Number</label>
+              <input type="tel" id="regPhone" placeholder="+1 (555) 0177" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Password *</label>
+              <input type="password" id="regPassword" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+            <button onclick="Auth.register(document.getElementById('regName').value, document.getElementById('regEmail').value, document.getElementById('regPassword').value, document.getElementById('regPhone').value).then(s => { if(s) App.navigate('menu'); })" class="btn-primary w-full py-3 font-bold text-sm">
+              Register New Account
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. FOOD MENU VIEW -->
+    <section id="view-menu" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      
+      <!-- Menu Header -->
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">The Gastronomic Collection</span>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 font-serif mt-1">Our A La Carte Menu</h1>
+        <p class="text-slate-500 text-sm mt-1.5">Fresh artisanal ingredients, exquisite flavors, and signature chef creations.</p>
+      </div>
+
+      <!-- Filter & Search Controls Bar -->
+      <div class="glass-card p-4 rounded-2xl mb-8 space-y-4">
+        
+        <!-- Category Filter Pills -->
+        <div id="menuCategoriesContainer" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Rendered by Menu.renderCategoryPills() -->
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-100">
+          
+          <!-- Search Bar -->
+          <div class="relative w-full md:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+            <input type="text" id="menuSearchInput" oninput="Menu.setSearch(this.value)" placeholder="Search dishes, ingredients..." 
+              class="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:border-orange-500 outline-none bg-slate-50 focus:bg-white transition">
+          </div>
+
+          <!-- Dietary Checkboxes & Sort -->
+          <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+            
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="filterVegCheckbox" onchange="Menu.toggleFilter('veg')" class="rounded text-orange-600 focus:ring-0">
+              <span class="badge-veg"></span> Veg Only
+            </label>
+
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" onchange="Menu.toggleFilter('special')" class="rounded text-orange-600 focus:ring-0">
+              <i class="fa-solid fa-crown text-amber-500"></i> Chef's Choice
+            </label>
+
+            <select onchange="Menu.setSort(this.value)" class="text-xs font-semibold py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 outline-none">
+              <option value="default">Sort: Recommended</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+
+            <span id="menuItemsCount" class="text-xs text-slate-400 font-medium"></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Food Menu Grid -->
+      <div id="menuGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by Menu.renderMenu() -->
+      </div>
+    </section>
+
+    <!-- 4. SHOPPING CART VIEW -->
+    <section id="view-cart" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Your Selections</span>
+        <h1 class="text-3xl font-black text-slate-900 font-serif mt-1">Dining Cart & Order Breakdown</h1>
+      </div>
+
+      <div id="cartViewContainer">
+        <!-- Rendered by Cart.renderCartView() -->
+      </div>
+    </section>
+
+    <!-- 5. ORDER PLACEMENT VIEW -->
+    <section id="view-order" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Seamless Checkout</span>
+        <h1 class="text-3xl font-black text-slate-900 font-serif mt-1">Confirm Order & Payment</h1>
+      </div>
+
+      <div id="orderPlacementContainer">
+        <!-- Rendered by Order.renderOrderPlacement() -->
+      </div>
+    </section>
+
+    <!-- 6. TABLE RESERVATION VIEW -->
+    <section id="view-reservation" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Table Bookings</span>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 font-serif mt-1">Reserve Your Dining Experience</h1>
+        <p class="text-slate-500 text-sm mt-1.5">Select your preferred table on our interactive layout and reserve instantly.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Interactive Table Floor Plan -->
+        <div class="lg:col-span-7 glass-card p-6">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-lg">Restaurant Floor Plan</h3>
+              <p class="text-xs text-slate-500">Click any available table to select it for your booking.</p>
+            </div>
+            
+            <!-- Table Status Legend -->
+            <div class="flex items-center gap-3 text-xs">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Available</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Reserved</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Occupied</span>
+            </div>
+          </div>
+
+          <!-- Floor Plan Grid -->
+          <div id="tablesGridContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- Rendered by Reservation.renderTablesGrid() -->
+          </div>
+        </div>
+
+        <!-- Right: Reservation Form -->
+        <div class="lg:col-span-5">
+          <div class="glass-card p-6 sticky top-24">
+            <h3 class="font-bold text-slate-900 text-lg pb-3 border-b border-slate-200 mb-4">Guest Reservation Form</h3>
+
+            <div id="selectedTableDisplay" class="mb-4">
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs text-slate-500">
+                <i class="fa-solid fa-chair text-slate-400 mr-1"></i> Please click a table from the floor plan to select it.
+              </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); Reservation.bookReservation({
+              name: document.getElementById('resvNameInput').value,
+              email: document.getElementById('resvEmailInput').value,
+              phone: document.getElementById('resvPhoneInput').value,
+              date: document.getElementById('resvDateInput').value,
+              time: document.getElementById('resvTimeInput').value,
+              guests: document.getElementById('resvGuestsInput').value,
+              occasion: document.getElementById('resvOccasionInput').value,
+              notes: document.getElementById('resvNotesInput').value
+            })" class="space-y-3.5">
+              
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Full Name *</label>
+                <input type="text" id="resvNameInput" placeholder="Alexander Wright" required
+                  class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Phone Number *</label>
+                  <input type="tel" id="resvPhoneInput" placeholder="+1 (555) 0144" required
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Email Address</label>
+                  <input type="email" id="resvEmailInput" placeholder="alex@example.com"
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Date *</label>
+                  <input type="date" id="resvDateInput" required
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none bg-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Time Slot *</label>
+                  <select id="resvTimeInput" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none bg-white">
+                    <option value="12:00">12:00 PM (Lunch)</option>
+                    <option value="13:00">01:00 PM (Lunch)</option>
+                    <option value="14:00">02:00 PM (Lunch)</option>
+                    <option value="18:00">06:00 PM (Dinner)</option>
+                    <option value="19:00" selected>07:00 PM (Dinner)</option>
+                    <option value="20:00">08:00 PM (Dinner)</option>
+                    <option value="21:00">09:00 PM (Dinner)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Number of Guests</label>
+                  <input type="number" id="resvGuestsInput" min="1" max="15" value="2"
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Occasion</label>
+                  <select id="resvOccasionInput" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none bg-white">
+                    <option value="Casual Dining">Casual Dining</option>
+                    <option value="Romantic Date">Romantic Date</option>
+                    <option value="Birthday Celebration">Birthday Celebration</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Business Dinner">Business Dinner</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Special Requests</label>
+                <textarea id="resvNotesInput" rows="2" placeholder="High chair, window side, quiet booth..." 
+                  class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:border-orange-500 outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-3 font-bold text-sm shadow-md">
+                <i class="fa-solid fa-calendar-check"></i> Confirm Reservation
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. PAYMENT & BILLING VIEW -->
+    <section id="view-billing" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div id="billingViewContainer">
+        <!-- Rendered by Billing.showInvoice() -->
+      </div>
+    </section>
+
+    <!-- 8. CUSTOMER DASHBOARD VIEW -->
+    <section id="view-customer-dashboard" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Patron Portal</span>
+        <h1 class="text-3xl font-black text-slate-900 font-serif mt-1">Customer Dashboard</h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Customer Profile Summary -->
+        <div class="lg:col-span-1">
+          <div class="glass-card p-6 text-center">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500 text-white flex items-center justify-center font-bold text-2xl uppercase shadow-lg">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <h3 id="custDashName" class="font-bold text-slate-900 text-lg">Alexander Wright</h3>
+            <p id="custDashEmail" class="text-xs text-slate-500">alex@example.com</p>
+            <p id="custDashPhone" class="text-xs text-slate-400 mt-0.5">+1 (555) 0144</p>
+            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+              Gold VIP Patron
+            </span>
+
+            <div class="mt-6 pt-6 border-t border-slate-100 space-y-2 text-left">
+              <a href="#menu" class="btn-primary w-full py-2 text-xs text-center">
+                <i class="fa-solid fa-utensils"></i> Order New Dish
+              </a>
+              <a href="#reservation" class="btn-secondary w-full py-2 text-xs text-center">
+                <i class="fa-solid fa-chair"></i> Book New Table
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders & Bookings History -->
+        <div class="lg:col-span-3 space-y-8">
+          
+          <!-- Orders Tab Container -->
+          <div>
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
+              <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                <i class="fa-solid fa-receipt text-orange-600"></i> My Order History
+              </h3>
+              <a href="#menu" class="text-xs font-bold text-orange-600 hover:underline">+ New Order</a>
+            </div>
+
+            <div id="customerOrdersContainer" class="space-y-3">
+              <!-- Rendered by Order.renderCustomerOrders() -->
+            </div>
+          </div>
+
+          <!-- Table Reservations Tab Container -->
+          <div>
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
+              <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                <i class="fa-solid fa-calendar-days text-orange-600"></i> My Table Reservations
+              </h3>
+              <a href="#reservation" class="text-xs font-bold text-orange-600 hover:underline">+ Book Table</a>
+            </div>
+
+            <div id="customerReservationsContainer" class="space-y-3">
+              <!-- Rendered by App.renderCustomerReservations() -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ADMIN DASHBOARD VIEW -->
+    <section id="view-admin-dashboard" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      
+      <!-- Admin Header & Actions -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved"></i> Executive Management Suite
+          </span>
+          <h1 class="text-3xl font-black text-slate-900 font-serif mt-1">Restaurant Operations Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="Admin.openAddFoodModal()" class="btn-primary text-xs py-2.5 px-4 shadow-sm">
+            <i class="fa-solid fa-plus"></i> Add New Dish
+          </button>
+          <button onclick="Admin.exportSalesReport()" class="btn-secondary text-xs py-2.5 px-4">
+            <i class="fa-solid fa-file-export"></i> Export Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Top KPI Metric Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="glass-card p-5 border-l-4 border-l-orange-500">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Revenue</p>
+          <h3 id="kpiRevenue" class="text-2xl font-black text-slate-900 font-serif mt-1">$0.00</h3>
+          <p class="text-[11px] text-emerald-600 font-bold mt-1"><i class="fa-solid fa-arrow-trend-up"></i> +14.2% this week</p>
+        </div>
+
+        <div class="glass-card p-5 border-l-4 border-l-rose-500">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Orders</p>
+          <h3 id="kpiOrders" class="text-2xl font-black text-slate-900 font-serif mt-1">0</h3>
+          <p class="text-[11px] text-slate-500 font-medium mt-1">Live customer orders</p>
+        </div>
+
+        <div class="glass-card p-5 border-l-4 border-l-amber-500">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Reservations</p>
+          <h3 id="kpiReservations" class="text-2xl font-black text-slate-900 font-serif mt-1">0</h3>
+          <p class="text-[11px] text-amber-700 font-bold mt-1">Tables booked</p>
+        </div>
+
+        <div class="glass-card p-5 border-l-4 border-l-emerald-500">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Customers</p>
+          <h3 id="kpiCustomers" class="text-2xl font-black text-slate-900 font-serif mt-1">0</h3>
+          <p class="text-[11px] text-emerald-700 font-bold mt-1">Registered patrons</p>
+        </div>
+      </div>
+
+      <!-- Admin Tab Switcher Navigation -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 mb-6">
+        <button data-tab="overview" onclick="Admin.switchTab('overview')" class="admin-tab-btn py-2 px-4 rounded-xl font-bold text-xs bg-orange-600 text-white transition">
+          <i class="fa-solid fa-chart-line mr-1"></i> Analytics Overview
+        </button>
+        <button data-tab="orders" onclick="Admin.switchTab('orders')" class="admin-tab-btn py-2 px-4 rounded-xl font-bold text-xs bg-white text-slate-700 hover:bg-slate-100 transition border border-slate-200">
+          <i class="fa-solid fa-receipt mr-1"></i> Orders Management
+        </button>
+        <button data-tab="menu" onclick="Admin.switchTab('menu')" class="admin-tab-btn py-2 px-4 rounded-xl font-bold text-xs bg-white text-slate-700 hover:bg-slate-100 transition border border-slate-200">
+          <i class="fa-solid fa-utensils mr-1"></i> Food Menu CRUD
+        </button>
+        <button data-tab="reservations" onclick="Admin.switchTab('reservations')" class="admin-tab-btn py-2 px-4 rounded-xl font-bold text-xs bg-white text-slate-700 hover:bg-slate-100 transition border border-slate-200">
+          <i class="fa-solid fa-chair mr-1"></i> Table Reservations
+        </button>
+        <button data-tab="customers" onclick="Admin.switchTab('customers')" class="admin-tab-btn py-2 px-4 rounded-xl font-bold text-xs bg-white text-slate-700 hover:bg-slate-100 transition border border-slate-200">
+          <i class="fa-solid fa-users mr-1"></i> Customers Directory
+        </button>
+      </div>
+
+      <!-- Pane 1: Analytics Overview -->
+      <div id="adminTab-overview" class="admin-tab-pane space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 glass-card p-6">
+            <h4 class="font-bold text-slate-900 text-sm mb-4">Revenue Trend (Last 7 Days)</h4>
+            <div class="h-64">
+              <canvas id="adminSalesChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-1 glass-card p-6">
+            <h4 class="font-bold text-slate-900 text-sm mb-4">Menu Category Distribution</h4>
+            <div class="h-64">
+              <canvas id="adminCategoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: Orders Management -->
+      <div id="adminTab-orders" class="admin-tab-pane hidden glass-card p-6 overflow-hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-center pb-4 mb-4 border-b border-slate-200 gap-3">
+          <h4 class="font-bold text-slate-900 text-sm">Customer Orders Feed</h4>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">Filter Status:</span>
+            <select onchange="Admin.renderOrdersTable(this.value)" class="text-xs font-semibold py-1.5 px-3 rounded-lg border border-slate-200 bg-white outline-none">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Ready">Ready</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 uppercase text-slate-400 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Order ID</th>
+                <th class="p-3">Customer</th>
+                <th class="p-3">Type</th>
+                <th class="p-3">Items</th>
+                <th class="p-3">Total</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by Admin.renderOrdersTable() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 3: Food Menu CRUD -->
+      <div id="adminTab-menu" class="admin-tab-pane hidden glass-card p-6">
+        <div class="flex justify-between items-center pb-4 mb-4 border-b border-slate-200">
+          <h4 class="font-bold text-slate-900 text-sm">Live Menu Inventory</h4>
+          <button onclick="Admin.openAddFoodModal()" class="btn-primary text-xs py-2 px-3">
+            <i class="fa-solid fa-plus"></i> Add Dish
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 uppercase text-slate-400 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Image</th>
+                <th class="p-3">Dish Name & Details</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Price</th>
+                <th class="p-3">Tag</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminMenuTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by Admin.renderMenuTable() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 4: Table Reservations Management -->
+      <div id="adminTab-reservations" class="admin-tab-pane hidden glass-card p-6">
+        <div class="pb-4 mb-4 border-b border-slate-200">
+          <h4 class="font-bold text-slate-900 text-sm">Table Bookings & Seating Schedule</h4>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 uppercase text-slate-400 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Resv ID</th>
+                <th class="p-3">Patron</th>
+                <th class="p-3">Table #</th>
+                <th class="p-3">Date & Time</th>
+                <th class="p-3">Party & Occasion</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-right">Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminReservationsTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by Admin.renderReservationsTable() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 5: Customers Directory -->
+      <div id="adminTab-customers" class="admin-tab-pane hidden glass-card p-6">
+        <div class="pb-4 mb-4 border-b border-slate-200">
+          <h4 class="font-bold text-slate-900 text-sm">Customer Database & Lifetime Spending</h4>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 uppercase text-slate-400 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Customer ID</th>
+                <th class="p-3">Name</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Phone</th>
+                <th class="p-3">Orders</th>
+                <th class="p-3">Lifetime Value</th>
+              </tr>
+            </thead>
+            <tbody id="adminCustomersTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered by Admin.renderCustomersTable() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 10. CONTACT VIEW -->
+    <section id="view-contact" class="view-container hidden py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Connect With Us</span>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 font-serif mt-1">Location, Hours & Inquiries</h1>
+        <p class="text-slate-500 text-sm mt-1.5">We welcome all dining inquiries, private banquet bookings, and customer feedback.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Contact Information Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">Restaurant Address</h4>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">42 Culinary Boulevard, Gourmet District, NY 10012</p>
+              <p class="text-[11px] text-orange-600 font-semibold mt-1">Valet parking available at North Entrance</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">Operating Hours</h4>
+              <p class="text-xs text-slate-600 mt-1">Monday – Friday: 11:00 AM – 11:00 PM</p>
+              <p class="text-xs text-slate-600">Saturday – Sunday: 10:00 AM – 12:00 Midnight</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">Concierge & Bookings</h4>
+              <p class="text-xs text-slate-600 mt-1">Phone: +1 (555) 234-5678</p>
+              <p class="text-xs text-slate-600">Email: concierge@savoriabistro.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Message Form -->
+        <div class="lg:col-span-7 glass-card p-8">
+          <h3 class="font-bold text-slate-900 text-xl font-serif mb-2">Send Us a Message</h3>
+          <p class="text-xs text-slate-500 mb-6">Our concierge team will respond within 24 hours.</p>
+
+          <form onsubmit="event.preventDefault(); App.toast('Thank you for reaching out! Your message has been delivered to our concierge.', 'success'); this.reset();" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Your Name *</label>
+                <input type="text" required placeholder="Alexander Wright" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Email Address *</label>
+                <input type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Subject</label>
+              <input type="text" placeholder="Private Dining / Catering / General Inquiry" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Message *</label>
+              <textarea rows="4" required placeholder="How can we assist you with your dining experience?" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-orange-500 outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary py-3 px-6 font-bold text-sm">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       GLOBAL FOOTER
+       ========================================================================= -->
+  <footer class="bg-slate-950 text-white pt-16 pb-12 border-t border-slate-800 mt-20 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800 text-sm">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-serif text-2xl font-bold">
+              S
+            </div>
+            <div>
+              <span class="font-serif text-2xl font-black text-white">SAVORIA</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-orange-400">Bistro &bull; Lounge</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+            Elevating modern culinary craftsmanship with authentic organic ingredients, master artisanal recipes, and personalized dining experiences.
+          </p>
+          <div class="flex items-center gap-3 pt-2 text-slate-400">
+            <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center hover:text-orange-500 hover:bg-slate-800 transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center hover:text-orange-500 hover:bg-slate-800 transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center hover:text-orange-500 hover:bg-slate-800 transition"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4">Navigation</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#home" class="hover:text-orange-400 transition">Home Page</a></li>
+            <li><a href="#menu" class="hover:text-orange-400 transition">Culinary Menu</a></li>
+            <li><a href="#reservation" class="hover:text-orange-400 transition">Table Reservations</a></li>
+            <li><a href="#order" class="hover:text-orange-400 transition">Online Ordering</a></li>
+            <li><a href="#cart" class="hover:text-orange-400 transition">Shopping Basket</a></li>
+          </ul>
+        </div>
+
+        <!-- Portals -->
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4">Portals</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#customer-dashboard" class="hover:text-orange-400 transition">Customer Dashboard</a></li>
+            <li><a href="#admin-dashboard" class="hover:text-orange-400 transition">Admin Dashboard</a></li>
+            <li><a href="#auth" class="hover:text-orange-400 transition">Sign In / Register</a></li>
+            <li><a href="#contact" class="hover:text-orange-400 transition">Contact & Location</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-4">Culinary Club</h4>
+          <p class="text-xs text-slate-400 mb-3">Subscribe for seasonal menu launches and member discounts.</p>
+          <div class="flex gap-1">
+            <input type="email" placeholder="Email address" class="px-3 py-2 text-xs bg-slate-900 border border-slate-800 rounded-lg text-white outline-none w-full">
+            <button onclick="App.toast('Thank you for subscribing to Savoria Culinary Club!', 'success')" class="btn-primary text-xs py-2 px-3">Join</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 SAVORIA Bistro & Lounge. All rights reserved.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
+          <span class="hover:text-slate-400 cursor-pointer">Terms of Dining</span>
+          <span class="hover:text-slate-400 cursor-pointer">Food Hygiene Certifications</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODALS CONTAINER
+       ========================================================================= -->
+
+  <!-- 1. Food Item Detail Modal -->
+  <div id="foodDetailModal" class="modal-overlay hidden" onclick="if(event.target === this) this.classList.add('hidden')">
+    <div id="foodDetailModalContent" class="modal-content">
+      <!-- Injected by Menu.openItemModal() -->
+    </div>
+  </div>
+
+  <!-- 2. Admin Add / Edit Food Modal -->
+  <div id="foodFormModal" class="modal-overlay hidden" onclick="if(event.target === this) this.classList.add('hidden')">
+    <div class="modal-content p-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+        <h3 id="foodFormModalTitle" class="font-bold text-slate-900 text-lg">Add New Culinary Dish</h3>
+        <button onclick="document.getElementById('foodFormModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="foodItemForm" onsubmit="Admin.saveFoodItem(event)" class="space-y-4">
+        <input type="hidden" id="foodFormItemId">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Dish Name *</label>
+            <input type="text" id="foodFormName" required placeholder="Truffle Tagliolini" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Category *</label>
+            <select id="foodFormCategory" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none bg-white">
+              <option value="Starters">Starters</option>
+              <option value="Main Course">Main Course</option>
+              <option value="Fast Food">Fast Food</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Beverages">Beverages</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Price ($) *</label>
+            <input type="number" step="0.5" id="foodFormPrice" required placeholder="24.50" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Image URL</label>
+            <input type="url" id="foodFormImage" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Dish Description</label>
+          <textarea id="foodFormDesc" rows="3" placeholder="Artisanal ingredients, culinary preparation..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 pt-2">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="foodFormVeg" class="rounded text-orange-600">
+            <span>Vegetarian</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="foodFormSpicy" class="rounded text-orange-600">
+            <span>Spicy Dish</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="foodFormSpecial" class="rounded text-orange-600">
+            <span>Chef's Choice Highlight</span>
+          </label>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex justify-end gap-3">
+          <button type="button" onclick="document.getElementById('foodFormModal').classList.add('hidden')" class="btn-secondary text-xs">
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary text-xs">
+            Save Dish
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Live Order Tracking Modal -->
+  <div id="orderTrackingModal" class="modal-overlay hidden" onclick="if(event.target === this) this.classList.add('hidden')">
+    <div id="orderTrackingModalContent" class="modal-content">
+      <!-- Injected by Order.trackOrder() -->
+    </div>
+  </div>
+
+  <!-- 4. Table Reservation Confirmation Modal -->
+  <div id="reservationSuccessModal" class="modal-overlay hidden" onclick="if(event.target === this) this.classList.add('hidden')">
+    <div id="reservationSuccessContent" class="modal-content">
+      <!-- Injected by Reservation.handleReservationSuccess() -->
+    </div>
+  </div>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toastNotifications" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPTS
+       ========================================================================= -->
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/menu.js"></script>
+  <script src="./js/reservation.js"></script>
+  <script src="./js/billing.js"></script>
+  <script src="./js/order.js"></script>
+  <script src="./js/admin.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

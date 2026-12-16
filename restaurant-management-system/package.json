@@ -1,0 +1,28 @@
+{
+  "name": "restaurant-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack Restaurant Management System with Customer Portal, Online Ordering, Table Reservation, Billing, and Admin Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "restaurant",
+    "management-system",
+    "pos",
+    "table-reservation",
+    "food-ordering",
+    "express",
+    "node"
+  ],
+  "author": "Antigravity Full-Stack Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
